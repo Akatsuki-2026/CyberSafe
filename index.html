@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberSafe: check, learn, stay safe online</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>CyberSafe</h1>
+  <nav aria-label="Main">
+    <button class="tab" data-view="dashboard" aria-selected="true">My safety score</button>
+    <button class="tab" data-view="check" aria-selected="false">Check a message</button>
+    <button class="tab" data-view="quiz" aria-selected="false">Take the quiz</button>
+    <button class="tab" data-view="chat" aria-selected="false">Ask a question</button>
+  </nav>
+</header>
+<main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <section id="view-dashboard" class="view">
+    <h2>Your safety score</h2>
+    <div id="dash"></div>
+    <button id="reset" class="ghost">Clear my results</button>
+  </section>
+
+  <section id="view-check" class="view" hidden>
+    <h2>Check a message, email or link</h2>
+    <p class="lede">Paste it below. Links are only read as text and are never opened.</p>
+    <label for="msg">Suspicious text or URL</label>
+    <textarea id="msg" maxlength="5000" rows="6" placeholder="Paste the message here"></textarea>
+    <div class="row"><button id="scan">Check for phishing signs</button>
+    <button id="sample" class="ghost">Paste an example</button></div>
+    <div id="scan-out" aria-live="polite"></div>
+  </section>
+
+  <section id="view-quiz" class="view" hidden>
+    <h2>Cyber safety quiz</h2>
+    <p class="lede">Ten questions. Pick what you would really do.</p>
+    <form id="quiz-form"></form>
+    <button id="quiz-submit">See my score</button>
+  </section>
+
+  <section id="view-chat" class="view" hidden>
+    <h2>Ask about online safety</h2>
+    <div id="log" class="log" aria-live="polite"></div>
+    <div class="row">
+      <label for="q" class="sr">Your question</label>
+      <input id="q" maxlength="500" placeholder="For example: how do I spot a fake website?">
+      <button id="ask">Ask</button>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
